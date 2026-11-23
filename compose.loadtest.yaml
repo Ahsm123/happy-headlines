@@ -1,0 +1,3 @@
+services:
+  article-api-1:
+    cpus: 1
