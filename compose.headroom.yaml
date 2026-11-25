@@ -1,0 +1,10 @@
+services:
+  article-api-1:
+    cpus: 1
+  article-api-2:
+    cpus: 1
+  article-api-3:
+    cpus: 1
+  article-lb:
+    volumes:
+      - ./nginx/article.headroom.conf:/etc/nginx/nginx.conf:ro
