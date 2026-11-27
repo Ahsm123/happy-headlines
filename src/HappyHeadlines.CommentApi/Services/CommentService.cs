@@ -23,14 +23,17 @@ public sealed class CommentService(
         };
         try
         {
-            comment.CommentText = await profanityClient.FilterAsync(comment.CommentText, ct);
+            comment.CommentText = 
+                await profanityClient.FilterAsync(comment.CommentText, ct);
             comment.IsFiltered = true;
         }
-        catch (Exception ex) when (ex is BrokenCircuitException or HttpRequestException or TimeoutRejectedException)
+        catch (Exception ex) when 
+            (ex is BrokenCircuitException or HttpRequestException or TimeoutRejectedException)
         {
             comment.IsFiltered = false;
             logger.LogWarning(ex,
-                "ProfanityApi unavailable, saving unfiltered comment for article {ArticleId}", comment.ArticleId);
+                "ProfanityApi unavailable, saving unfiltered comment for article {ArticleId}", 
+                comment.ArticleId);
         }
 
         db.Comments.Add(comment);

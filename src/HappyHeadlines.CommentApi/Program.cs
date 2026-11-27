@@ -33,7 +33,8 @@ builder.Services.AddScoped<CommentCache>();
 builder.Services.AddHttpClient<IProfanityClient, ProfanityClient>(c =>
         c.BaseAddress = new Uri(builder.Configuration["Apis:ProfanityApi"] ??
                                 throw new InvalidOperationException("Missing Apis:ProfanityApi")))
-    .AddStandardResilienceHandler();
+    // Tom sektion = standardværdier. compose.faultisolation.yaml skruer ned, så breakeren kan ses live.
+    .AddStandardResilienceHandler(builder.Configuration.GetSection("Resilience:ProfanityApi"));
 
 
 // Services

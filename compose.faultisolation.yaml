@@ -1,0 +1,13 @@
+# Demo-værdier til circuit breakeren på CommentApi -> ProfanityApi, så den åbner efter få kald.
+# Standard: 10 s timeout pr. forsøg, 3 retries, åbner først efter 100 forsøg på 30 s.
+services:
+  comment-api:
+    environment:
+      Resilience__ProfanityApi__AttemptTimeout__Timeout: "00:00:01"
+      Resilience__ProfanityApi__TotalRequestTimeout__Timeout: "00:00:05"
+      Resilience__ProfanityApi__Retry__MaxRetryAttempts: "1"
+      Resilience__ProfanityApi__Retry__Delay: "00:00:00.200"
+      Resilience__ProfanityApi__CircuitBreaker__MinimumThroughput: "4"
+      Resilience__ProfanityApi__CircuitBreaker__FailureRatio: "0.5"
+      Resilience__ProfanityApi__CircuitBreaker__SamplingDuration: "00:00:10"
+      Resilience__ProfanityApi__CircuitBreaker__BreakDuration: "00:00:15"

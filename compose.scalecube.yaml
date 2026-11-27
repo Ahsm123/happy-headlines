@@ -1,0 +1,9 @@
+# Demo-værdier til skaleringskuben: hver ArticleApi-replica får en halv CPU,
+# så forskellen på 1 og 3 replicas (x-aksen) kan ses på en laptop.
+services:
+  article-api-1:
+    cpus: 0.5
+  article-api-2:
+    cpus: 0.5
+  article-api-3:
+    cpus: 0.5
