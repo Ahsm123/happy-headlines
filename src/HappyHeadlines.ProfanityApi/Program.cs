@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using HappyHeadlines.ProfanityApi.Data;
+using HappyHeadlines.ProfanityApi.Filtering;
 using HappyHeadlines.ServiceDefaults.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,8 @@ builder.AddServiceDefaults();
 builder.Services.AddDbContext<ProfanityDbContext>(options => options
     .UseNpgsql(builder.Configuration.GetConnectionString("Database") ??
                throw new InvalidOperationException("Missing ConnectionStrings:Database")));
+
+builder.Services.AddSingleton<IProfanityFilter, ProfanityFilter>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
