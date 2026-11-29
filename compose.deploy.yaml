@@ -1,0 +1,5 @@
+services:
+  article-api-1: &article
+    image: ghcr.io/ahsm123/happy-headlines-article-api:${ARTICLE_TAG:?Set ARTICLE_TAG to a run number}
+  article-api-2: *article
+  article-api-3: *article

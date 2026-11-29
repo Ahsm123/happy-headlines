@@ -11,6 +11,7 @@ on:
       - src/HappyHeadlines.Contracts/**
       - Directory.Build.props
       - .dockerignore
+      - compose.deploy.yaml
       - .github/workflows/article-api.yml
 
 jobs:
@@ -57,6 +58,38 @@ jobs:
           file: src/HappyHeadlines.ArticleApi/Dockerfile
           push: true
           tags: ghcr.io/ahsm123/happy-headlines-article-api:${{ github.run_number }}
-        
-        
-  
+
+  deploy:
+    name: Deploy ${{ matrix.instance }}
+    needs: push_to_registry
+    if: vars.DEPLOY == 'true'
+    runs-on: self-hosted
+    permissions:
+      contents: read
+      packages: read
+    strategy:
+      max-parallel: 1
+      matrix:
+        instance: [article-api-1, article-api-2, article-api-3]
+    env:
+      COMPOSE_PROJECT_NAME: happy-headlines
+      ARTICLE_TAG: ${{ github.run_number }}
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v6
+
+      - name: Login to registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Replace container with new image
+        run: docker compose -f compose.yaml -f compose.deploy.yaml up -d --no-deps --no-build --pull always ${{ matrix.instance }}
+
+      - name: Wait for health check
+        run: docker compose exec -T article-lb sh -c 'for i in $(seq 30); do wget -qO- http://${{ matrix.instance }}:8080/health && exit 0; sleep 2; done; exit 1'
+
+      - name: Reload load balancer
+        run: docker compose exec -T article-lb nginx -s reload
