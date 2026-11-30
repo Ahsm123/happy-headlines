@@ -1,0 +1,12 @@
+# Demo-værdier til availability: hver ArticleApi-replica får 1 CPU, og nginx får en
+# config, hvor failover er skrevet ud (max_fails, fail_timeout, proxy_next_upstream).
+services:
+  article-api-1:
+    cpus: 1
+  article-api-2:
+    cpus: 1
+  article-api-3:
+    cpus: 1
+  article-lb:
+    volumes:
+      - ./nginx/article.availability.conf:/etc/nginx/nginx.conf:ro

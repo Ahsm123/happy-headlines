@@ -1,0 +1,6 @@
+# Slår SubscriberService til, så NewsletterApi logger, når en artikel publiceres. Så ses ét publish i tre services.
+# Prometheus kører med den normale prometheus.yml, fordi hullet i overvågningen er en del af demoen.
+services:
+  newsletter-api:
+    environment:
+      Features__SubscriberService: "true"

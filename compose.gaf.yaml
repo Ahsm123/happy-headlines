@@ -1,0 +1,4 @@
+services:
+  newsletter-api:
+    environment:
+      Features__SubscriberService: "true"

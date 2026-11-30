@@ -1,0 +1,13 @@
+services:
+  article-api-1:
+    image: ghcr.io/ahsm123/happy-headlines-article-api:${ARTICLE_TAG:-11}
+    build: !reset null
+    pull_policy: always
+  article-api-2:
+    image: ghcr.io/ahsm123/happy-headlines-article-api:${ARTICLE_TAG:-11}
+    build: !reset null
+    pull_policy: always
+  article-api-3:
+    image: ghcr.io/ahsm123/happy-headlines-article-api:${ARTICLE_TAG:-11}
+    build: !reset null
+    pull_policy: always
