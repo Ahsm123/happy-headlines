@@ -38,7 +38,7 @@ Kør alt fra repo-roden i PowerShell.
    Peg på for SYNC og ASYNC:
    - `http_reqs`: tallet med `/s` er requests pr. sekund. Async er cirka 3× højere.
    - `http_req_duration`: `p(95)`. Async er markant lavere.
-   - `threads`: `max`. Sync bruger mange flere tråde.
+   - `threads`: `max`. Sync bruger mange flere threads.
 
 7. **Hvis demoen fejler:** gå tilbage til pp'en, slide 5 (Resultat).
 
