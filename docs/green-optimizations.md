@@ -99,7 +99,7 @@ can be up to 5 minutes old.
 
 ## 3. Index on PublishDate
 
-**Tactic:** Use Efficient Databases
+**Tactic:** Use Efficient Algorithms (category: Utilize an Efficient Technology)
 
 Latest, the daily newsletter and the cache warmup all sort or filter articles on `PublishDate`, but the column had no
 index. Every query read the whole table, and latest sorted all of it to find the 50 newest.
@@ -127,7 +127,7 @@ No queries changed. Postgres picks up the index by itself, so latest reads the 5
 and stops, and date filters jump to the matching rows instead of scanning the table. The cost is a bit of disk and
 slightly slower writes, which is a good deal for articles that are written once and read often.
 
-Measured with [`scripts/explain-publishdate.sql`](../scripts/explain-publishdate.sql) on 100,000 articles:
+Measured with [`explain-publishdate.sql`](../exam/04-green-architecture-framework/explain-publishdate.sql) on 100,000 articles:
 
 | | Plan | Pages read | Time |
 |---|---|---|---|
